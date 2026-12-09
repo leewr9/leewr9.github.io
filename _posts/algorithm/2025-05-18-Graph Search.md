@@ -85,7 +85,7 @@ if __name__ == "__main__":
         "H": ["E"]
     }
 
-    visited = bfs(graph, "A", visited)
+    visited = bfs(graph, "A")
     print("Traversal elements:", visited)
 ```
 
