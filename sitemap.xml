@@ -26,22 +26,6 @@ sitemap: false
     {% endunless %}
   {% endfor %}
 
-  <!-- Pages -->
-  {% assign pages = site.pages | where_exp: "item", "item.sitemap != false" %}
-  {% for page in pages %}
-    {% assign sitemap_lastmod = page.sitemap.lastmod | default: page.date %}
-    {% unless page.sitemap == false or page.name contains '.xml' or page.name contains '.txt' or page.name contains '.json' %}
-    <url>
-      <loc>{{ site.url }}{{ page.url | remove: 'index.html' }}</loc>
-      {% if sitemap_lastmod %}
-      <lastmod>{{ sitemap_lastmod | date_to_xmlschema }}</lastmod>
-      {% endif %}
-      <changefreq>{% if page.sitemap.changefreq %}{{ page.sitemap.changefreq }}{% else %}monthly{% endif %}</changefreq>
-      <priority>{% if page.sitemap.priority %}{{ page.sitemap.priority }}{% else %}0.6{% endif %}</priority>
-    </url>
-    {% endunless %}
-  {% endfor %}
-
   <!-- Categories -->
   {% for category in site.categories %}
   <url>
