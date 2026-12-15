@@ -17,6 +17,6 @@ Allow: /search/
 Crawl-delay: 1
 
 # Sitemaps
-Sitemap: https://https://rooam.net/sitemap.xml
-Sitemap: https://https://rooam.net/feed.xml
-Sitemap: https://https://rooam.net/atom.xml
+Sitemap: https://rooam.net/sitemap.xml
+Sitemap: https://rooam.net/feed.xml
+Sitemap: https://rooam.net/atom.xml
