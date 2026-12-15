@@ -17,6 +17,6 @@ Allow: /search/
 Crawl-delay: 1
 
 # Sitemaps
-Sitemap: https://leewr9.github.io/sitemap.xml
-Sitemap: https://leewr9.github.io/feed.xml
-Sitemap: https://leewr9.github.io/atom.xml
+Sitemap: https://https://rooam.net/sitemap.xml
+Sitemap: https://https://rooam.net/feed.xml
+Sitemap: https://https://rooam.net/atom.xml

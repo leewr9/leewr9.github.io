@@ -2,7 +2,7 @@
 
 [![weekly-post](https://github.com/leewr9/leewr9.github.io/actions/workflows/weekly-post.yml/badge.svg)](https://github.com/leewr9/leewr9.github.io/actions/workflows/weekly-post.yml)
 
-This is my personal GitHub Pages site hosted at [leewr9.github.io](https://leewr9.github.io).
+This is my personal GitHub Pages site hosted at [rooam.net](https://rooam.net).
 The site is built using Jekyll minima, a simple and blog-aware static site generator.
 
 ## Feature
