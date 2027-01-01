@@ -1,191 +1,58 @@
-/**
- * A simple JSON search
- * Requires jQuery (v 1.7+)
- *
- * @author  Mat Hayward - Erskine Design
- * @version  0.1
- */
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchPage = document.querySelector("[data-search-feed]");
+    const input = document.querySelector("[data-search-input]");
+    const results = document.querySelector("[data-search-results]");
+    const template = document.querySelector("#search-result");
 
-/* ==========================================================================
-    Initialisation
-    ========================================================================== */
+    if (!searchPage || !input || !results || !template) {
+      console.error("Search page elements are missing.");
+      return;
+    }
 
-var search,
-  jsonFeedUrl = "/assets/json/feed.json",
-  $searchForm = $("[data-search-form]"),
-  $searchInput = $("[data-search-input]"),
-  $resultTemplate = $("#search-result"),
-  $resultsPlaceholder = $("[data-search-results]"),
-  $foundContainer = $("[data-search-found]"),
-  $foundTerm = $("[data-search-found-term]"),
-  $foundCount = $("[data-search-found-count]"),
-  allowEmpty = true,
-  showLoader = true,
-  loadingClass = "is--loading";
+    const query = new URLSearchParams(window.location.search).get("search");
+    if (!query) return;
 
-$(document).ready(function () {
-  // hide items found string
-  $foundContainer.hide();
+    input.value = query;
+    const term = query.toLowerCase();
 
-  // initiate search functionality
-  initSearch();
-});
+    fetch(searchPage.dataset.searchFeed)
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Search feed request failed: " + response.status);
+        }
+        return response.json();
+      })
+      .then(function (items) {
+        const fragment = document.createDocumentFragment();
 
-/* ==========================================================================
-    Search functions
-    ========================================================================== */
+        items.forEach(function (item) {
+          if (
+            item.search_omit === "true" ||
+            ![item.title, item.content, item.category, item.tag].some(function (value) {
+              return value.toLowerCase().includes(term);
+            })
+          ) {
+            return;
+          }
 
-/**
- * Initiate search functionality.
- * Shows results based on querystring if present.
- * Binds search function to form submission.
- */
-function initSearch() {
-  // Get search results if search parameter is set in querystring
-  if (getParameterByName("search")) {
-    search = decodeURIComponent(getParameterByName("search"));
-    $searchInput.val(search);
-    execSearch(search);
-  }
+          const result = template.content.cloneNode(true);
+          result.querySelector("[data-result-link]").href = item.link;
+          result.querySelector("[data-result-title]").textContent = item.category + " " + item.title;
+          result.querySelector("[data-result-category]").textContent = item.category;
+          result.querySelector("[data-result-date]").textContent = item.date;
+          result.querySelector("[data-result-preview]").textContent = item.preview;
+          fragment.appendChild(result);
+        });
 
-  // Get search results on submission of form
-  $(document).on("submit", $searchForm, function (e) {
-    search = $searchInput.val();
-    execSearch(search);
+        results.replaceChildren(fragment);
+      })
+      .catch(function (error) {
+        console.error("Unable to load search results.", error);
+        const message = document.createElement("li");
+        message.setAttribute("role", "alert");
+        message.textContent = "검색 결과를 불러오지 못했습니다. 다시 시도해 주세요.";
+        results.replaceChildren(message);
+      });
   });
-}
-
-/**
- * Executes search
- * @param {String} search
- * @return null
- */
-function execSearch(search) {
-  if (search != "" || allowEmpty) {
-    if (showLoader) {
-      toggleLoadingClass();
-    }
-
-    getSearchResults(processData());
-  }
-}
-
-/**
- * Toggles loading class on results and found string
- * @return null
- */
-function toggleLoadingClass() {
-  $resultsPlaceholder.toggleClass(loadingClass);
-  $foundContainer.toggleClass(loadingClass);
-}
-
-/**
- * Get Search results from JSON
- * @param {Function} callbackFunction
- * @return null
- */
-function getSearchResults(callbackFunction) {
-  $.get(jsonFeedUrl, callbackFunction, "json");
-}
-
-/**
- * Process search result data
- * @return null
- */
-function processData() {
-  $results = [];
-
-  return function (data) {
-    var resultsCount = 0,
-      results = "";
-
-    $.each(data, function (index, item) {
-      // check if search term is in content or title
-      if (
-        item.search_omit != "true" &&
-        (item.title.toLowerCase().indexOf(search.toLowerCase()) > -1 ||
-          item.content.toLowerCase().indexOf(search.toLowerCase()) > -1 ||
-          item.category.toLowerCase().indexOf(search.toLowerCase()) > -1 ||
-          item.tag.toLowerCase().indexOf(search.toLowerCase()) > -1)
-      ) {
-        var result = populateResultContent($resultTemplate.html(), item);
-        resultsCount++;
-        results += result;
-      }
-    });
-
-    if (showLoader) {
-      toggleLoadingClass();
-    }
-
-    populateResultsString(resultsCount);
-    showSearchResults(results);
-  };
-}
-
-/**
- * Add search results to placeholder
- * @param {String} results
- * @return null
- */
-function showSearchResults(results) {
-  // Add results HTML to placeholder
-  $resultsPlaceholder.html(results);
-}
-
-/**
- * Add results content to item template
- * @param {String} html
- * @param {object} item
- * @return {String} Populated HTML
- */
-function populateResultContent(html, item) {
-  html = injectContent(html, item.title, "search.title");
-  html = injectContent(html, item.content, "search.content");
-  html = injectContent(html, item.preview, "search.preview");
-  html = injectContent(html, item.link, "search.link");
-  html = injectContent(html, item.date, "search.date");
-  html = injectContent(html, item.excerpt, "search.excerpt");
-  html = injectContent(html, item.category, "search.category");
-  html = injectContent(html, item.clink.toLowerCase(), "search.clink");
-  html = injectContent(html, item.tag, "search.tag");
-  html = injectContent(html, item.tlink.toLowerCase(), "search.tlink");
-  return html;
-}
-
-/**
- * Populates results string
- * @param {String} count
- * @return null
- */
-function populateResultsString(count) {
-  $foundTerm.text(search);
-  $foundCount.text(count);
-  $foundContainer.show();
-}
-
-/* ==========================================================================
-    Helper functions
-    ========================================================================== */
-
-/**
- * Gets query string parameter - taken from http://stackoverflow.com/questions/901115/how-can-i-get-query-string-values-in-javascript
- * @param {String} name
- * @return {String} parameter value
- */
-function getParameterByName(name) {
-  var match = RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
-  return match && decodeURIComponent(match[1].replace(/\+/g, " "));
-}
-
-/**
- * Injects content into template using placeholder
- * @param {String} originalContent
- * @param {String} injection
- * @param {String} placeholder
- * @return {String} injected content
- */
-function injectContent(originalContent, injection, placeholder) {
-  var regex = new RegExp(placeholder, "g");
-  return originalContent.replace(regex, injection);
-}
+})();
