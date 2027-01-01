@@ -1,6 +1,22 @@
 <header class="site-header">
     <div class="wrapper">
         <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="svg-icon grey theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M9.65 1.65c.25-.06.45.24.29.47C6.4 7.47 10.93 14.19 17.45 13.45c.27-.03.45.27.29.49a8.8 8.8 0 0 1-7.64 4.36A8.4 8.4 0 0 1 1.7 9.9c0-4.33 3.29-7.88 7.6-8.27.12-.01.25 0 .35.02Z" />
+            </svg>
+            <svg class="svg-icon grey theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="4" />
+                <rect x="9" y="0" width="2" height="3" rx="1" />
+                <rect x="9" y="17" width="2" height="3" rx="1" />
+                <rect x="0" y="9" width="3" height="2" rx="1" />
+                <rect x="17" y="9" width="3" height="2" rx="1" />
+                <rect x="9" y="0" width="2" height="3" rx="1" transform="rotate(45 10 10)" />
+                <rect x="9" y="0" width="2" height="3" rx="1" transform="rotate(135 10 10)" />
+                <rect x="9" y="0" width="2" height="3" rx="1" transform="rotate(225 10 10)" />
+                <rect x="9" y="0" width="2" height="3" rx="1" transform="rotate(315 10 10)" />
+            </svg>
+        </button>
         <nav class="site-nav">
             <input type="checkbox" id="nav-trigger" class="nav-trigger" />
             <label for="nav-trigger">

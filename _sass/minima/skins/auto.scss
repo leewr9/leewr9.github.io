@@ -499,6 +499,37 @@ $table-header-bg-color: $lm-table-header-bg-color;
 $table-header-border: $lm-table-header-border;
 $table-border-color: $lm-table-border-color;
 
+@mixin dark-theme-properties {
+  --minima-brand-color: #{$dm-brand-color};
+  --minima-brand-color-light: #{$dm-brand-color-light};
+  --minima-brand-color-dark: #{$dm-brand-color-dark};
+
+  --minima-site-title-color: #{$dm-site-title-color};
+  --minima-site-icon-color: #{$dm-site-icon-color};
+
+  --minima-text-color: #{$dm-text-color};
+  --minima-header-color: #{$dm-header-color};
+  --minima-hover-color: #{$dm-hover-color};
+
+  --minima-background-color: #{$dm-background-color};
+  --minima-pre-background-color: #{$dm-pre-background-color};
+  --minima-code-background-color: #{$dm-code-background-color};
+
+  --minima-link-base-color: #{$dm-link-base-color};
+  --minima-link-visited-color: #{$dm-link-visited-color};
+  --minima-link-hover-color: #{$dm-link-hover-color};
+
+  --minima-border-color-01: #{$dm-border-color-01};
+  --minima-border-color-02: #{$dm-border-color-02};
+  --minima-border-color-03: #{$dm-border-color-03};
+
+  --minima-table-text-color: #{$dm-table-text-color};
+  --minima-table-zebra-color: #{$dm-table-zebra-color};
+  --minima-table-header-bg-color: #{$dm-table-header-bg-color};
+  --minima-table-header-border: #{$dm-table-header-border};
+  --minima-table-border-color: #{$dm-table-border-color};
+}
+
 @if $color-scheme-auto {
   // Auto mode
 
@@ -536,37 +567,14 @@ $table-border-color: $lm-table-border-color;
   @include lm-highlight;
 
   @media (prefers-color-scheme: dark) {
-    :root {
-      --minima-brand-color: #{$dm-brand-color};
-      --minima-brand-color-light: #{$dm-brand-color-light};
-      --minima-brand-color-dark: #{$dm-brand-color-dark};
-
-      --minima-site-title-color: #{$dm-site-title-color};
-      --minima-site-icon-color: #{$dm-site-icon-color};
-
-      --minima-text-color: #{$dm-text-color};
-      --minima-header-color: #{$dm-header-color};
-      --minima-hover-color: #{$dm-hover-color};
-
-      --minima-background-color: #{$dm-background-color};
-      --minima-pre-background-color: #{$dm-pre-background-color};
-      --minima-code-background-color: #{$dm-code-background-color};
-
-      --minima-link-base-color: #{$dm-link-base-color};
-      --minima-link-visited-color: #{$dm-link-visited-color};
-      --minima-link-hover-color: #{$dm-link-hover-color};
-
-      --minima-border-color-01: #{$dm-border-color-01};
-      --minima-border-color-02: #{$dm-border-color-02};
-      --minima-border-color-03: #{$dm-border-color-03};
-
-      --minima-table-text-color: #{$dm-table-text-color};
-      --minima-table-zebra-color: #{$dm-table-zebra-color};
-      --minima-table-header-bg-color: #{$dm-table-header-bg-color};
-      --minima-table-header-border: #{$dm-table-header-border};
-      --minima-table-border-color: #{$dm-table-border-color};
+    :root:not([data-theme]) {
+      @include dark-theme-properties;
+      @include dm-highlight;
     }
+  }
 
+  :root[data-theme="dark"] {
+    @include dark-theme-properties;
     @include dm-highlight;
   }
 

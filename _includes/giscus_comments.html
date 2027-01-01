@@ -1,5 +1,17 @@
 {%- if page.comments != false -%}
     <div id="gisucs_thread"></div>
-    <script src="https://giscus.app/client.js" data-repo="{{ site.comments.giscus.repo }}" data-repo-id="{{ site.comments.giscus.repo_id }}" data-category="{{ site.comments.giscus.category }}" data-category-id="{{ site.comments.giscus.category_id }}" data-theme="{{ site.comments.giscus.theme }}" crossorigin="anonymous" async>
+    <script>
+        (function () {
+            const script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.dataset.repo = {{ site.comments.giscus.repo | jsonify }};
+            script.dataset.repoId = {{ site.comments.giscus.repo_id | jsonify }};
+            script.dataset.category = {{ site.comments.giscus.category | jsonify }};
+            script.dataset.categoryId = {{ site.comments.giscus.category_id | jsonify }};
+            script.dataset.theme = document.documentElement.dataset.theme || {{ site.comments.giscus.theme | jsonify }};
+            script.crossOrigin = "anonymous";
+            script.async = true;
+            document.currentScript.before(script);
+        })();
     </script>
 {%- endif -%}
