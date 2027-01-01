@@ -21,7 +21,7 @@ Apply these guidelines when creating or editing posts in `_posts`. Do not modify
 1. After the front matter, use a blockquote (`>`) to briefly summarize the topic's definition, purpose, scope, or key points. Present what readers need to know first rather than a long background.
 2. After a horizontal rule (`---`), organize the main content under `##` headings, with related details under `###` and, only when needed, `####`.
 3. Separate main sections with horizontal rules. Briefly explain each concept or its role first, then expand with characteristics, use cases, examples, and cautions as needed.
-4. Research technical topics using only Wikipedia and official documentation for the relevant technologies, projects, or organizations. End technical posts with `## References` linking only to Wikipedia or official documentation actually consulted. Do not invent or cite unverified sources.
+4. Research technical topics using only Wikipedia and official documentation for the relevant technologies, projects, or organizations. End technical posts with `## References` linking only to Wikipedia or official documentation actually consulted. Keep references concise: normally list one main documentation or Wikipedia link per source instead of individual pages. For images or similar material, link to the specific source when attribution is needed. Do not invent or cite unverified sources.
 5. Place the existing Jekyll table-of-contents block at the end. References may be omitted from reflections and other posts that do not use external sources.
 
 ## Style and Language
